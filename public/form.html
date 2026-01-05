@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo de Séries</title>
+    <link rel="stylesheet" href="/bulma/bulma.min.css" />
+    <style>
+      /* Estrutura para fixar o footer no rodapé */
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+      }
+      main {
+        flex: 1; /* Faz o conteúdo principal crescer e empurrar o footer */
+      }
+
+      /* Modo escuro manual */
+      body.dark-mode {
+        background-color: #2b2b2b;
+        color: white;
+      }
+      body.dark-mode .card {
+        background-color: #3e3e3e;
+        color: white;
+      }
+      body.dark-mode .title,
+      body.dark-mode .label,
+      body.dark-mode .subtitle {
+        color: #f4f4f4;
+      }
+      body.dark-mode .footer {
+        background-color: #1a1a1a;
+        color: #ccc;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero is-small">
+      <div class="hero-body">
+        <div
+          class="container is-flex is-justify-content-space-between is-align-items-center"
+        >
+          <div>
+            <h1 class="title">Catálogo de Séries</h1>
+            <p class="subtitle">Organize sua diversão</p>
+          </div>
+          <button class="button" id="theme-toggle">
+            🌓 Alternar Modo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main class="container is-fluid">
+      <div class="columns is-centered">
+        <div class="column is-half">
+          <div class="field">
+            <label class="label">Nome</label>
+            <div class="control">
+              <input class="input" type="text" placeholder="Nome da Série" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">URL</label>
+            <div class="control">
+              <input class="input" type="text" placeholder="URL da Capa" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">Nota</label>
+            <div class="control">
+              <div class="select">
+                <select>
+                  <option value="" disabled selected>Nota (1-5)</option>
+                  <option value="1">⭐</option>
+                  <option value="2">⭐⭐</option>
+                  <option value="3">⭐⭐⭐</option>
+                  <option value="4">⭐⭐⭐⭐</option>
+                  <option value="5">⭐⭐⭐⭐⭐</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <br />
+
+          <div class="field is-grouped">
+            <div class="control">
+              <a href="/" class="button">Cancelar</a>
+            </div>
+            <div class="control">
+              <button class="button is-link">Cadastrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="content has-text-centered">
+        <p>
+          Desenvolvido para a disciplina de
+          <strong>Programação WEB - 2026</strong>
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

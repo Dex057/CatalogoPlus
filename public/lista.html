@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo de Séries</title>
+    <link rel="stylesheet" href="/bulma/bulma.min.css" />
+    <style>
+      /* Estrutura para fixar o footer no rodapé */
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+      }
+      main {
+        flex: 1; /* Faz o conteúdo principal crescer e empurrar o footer */
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero is-small">
+      <div class="hero-body">
+        <div
+          class="container is-flex is-justify-content-space-between is-align-items-center"
+        >
+          <div>
+            <h1 class="title">Catálogo de Séries</h1>
+            <p class="subtitle">Organize sua diversão</p>
+          </div>
+          <button class="button" id="theme-toggle">
+            🌓 Alternar Modo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main class="container is-fluid mt-5">
+      <div class="level">
+        <div class="level-left">
+          <a href="/form" class="button"> Adicionar Série </a>
+        </div>
+      </div>
+
+      <div class="columns is-centered">
+        <div class="column is-half" id="serie-list"></div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="content has-text-centered">
+        <p>
+          Desenvolvido para a disciplina de
+          <strong>Programação WEB - 2026</strong>
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

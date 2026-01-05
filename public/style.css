@@ -1,0 +1,158 @@
+/* Estilos Gerais e Modo Claro (Padrão) */
+:root {
+    --bg-color: #f4f4f4;
+    --text-color: #333;
+    --header-bg: #6c5ce7;
+    --header-text: #fff;
+    --button-bg: #6c5ce7;
+    --button-text: #fff;
+    --card-bg: #fff;
+    --shadow-color: rgba(0,0,0,0.1);
+    --error-color: #d9534f;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Modo Escuro */
+body.dark-mode {
+    --bg-color: #333;
+    --text-color: #f4f4f4;
+    --header-bg: #2d2d2d;
+    --button-bg: #8a7ff0;
+    --card-bg: #444;
+    --shadow-color: rgba(0,0,0,0.4);
+}
+
+/* Layout com Flexbox */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header, footer {
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    text-align: center;
+    padding: 1rem;
+    transition: background-color 0.3s;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Botões e Inputs */
+input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: calc(100% - 22px); /* Ajuste para o padding */
+    margin-bottom: 10px;
+}
+
+button {
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+/* Efeitos Visuais (Hover e Transform) */
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+#theme-toggle {
+    background-color: var(--header-text);
+    color: var(--header-bg);
+}
+
+/* Seções */
+.add-serie-container, .serie-list-container {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px var(--shadow-color);
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 20px;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+/* Lista de Séries */
+#serie-list {
+    list-style: none;
+    padding: 0;
+}
+
+#serie-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    /* Microanimação na adição */
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.remove-btn {
+    background-color: var(--error-color);
+    color: white;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* Feedback de Validação */
+.error-message {
+    color: var(--error-color);
+    font-size: 0.9em;
+    display: none; /* Começa escondido */
+}
+
+input.invalid {
+    border: 1px solid var(--error-color);
+}
+
+
+/* Animação para itens da lista */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
