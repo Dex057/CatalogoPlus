@@ -1,4 +1,4 @@
-/* Estilos Gerais e Modo Claro (Padrão) */
+
 :root {
     --bg-color: #f4f4f4;
     --text-color: #333;
@@ -20,7 +20,7 @@ body {
     transition: background-color 0.3s, color 0.3s;
 }
 
-/* Modo Escuro */
+
 body.dark-mode {
     --bg-color: #333;
     --text-color: #f4f4f4;
@@ -30,7 +30,6 @@ body.dark-mode {
     --shadow-color: rgba(0,0,0,0.4);
 }
 
-/* Layout com Flexbox */
 body {
     display: flex;
     flex-direction: column;

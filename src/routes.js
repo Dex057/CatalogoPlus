@@ -1,7 +1,5 @@
 import { Router } from "express";
-import express from "express";
 import {
-  createTable,
   insertSerie,
   selectSerie,
   selectSerieById,
@@ -23,17 +21,10 @@ router.get("/form", (req, res) => {
   res.sendFile(path.join(__dirname, "..", "public", "form.html"));
 });
 
-// CREATE
-router.post("/serie", insertSerie);
-
-// READ
-router.get("/serie", selectSerie);
-router.get("/serie/:id", selectSerieById);
-
-//UPDATE
-router.put("/serie/:id", updateSerie);
-
-//DELETE
-router.delete("/serie/:id", deleteSerie);
+router.post("/serie", insertSerie);      // Criar
+router.get("/serie", selectSerie);       // Listar
+router.get("/serie/:id", selectSerieById); // Pegar um
+router.put("/serie/:id", updateSerie);   // Atualizar
+router.delete("/serie/:id", deleteSerie);// Deletar
 
 export default router;

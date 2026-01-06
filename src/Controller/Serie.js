@@ -45,7 +45,7 @@ export async function updateSerie(req, res) {
   let serie = req.body;
 
   openDb().then((db) => {
-    db.run("UPDATE pessoa SET nome = ?, url = ?, nota = ? WHERE id = ?", [
+    db.run("UPDATE serie SET nome = ?, url = ?, nota = ? WHERE id = ?", [
       serie.nome,
       serie.url,
       serie.nota,
