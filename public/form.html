@@ -1,44 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html data-theme="dark" lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <title>Gerenciar Série</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    
-    <style>
-        /* Estilos compartilhados */
-        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
-        section.section { flex: 1; display: flex; align-items: center; justify-content: center; }
-        
-        .box { 
-            border-radius: 16px; 
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-            border: none;
-            padding: 2.5rem;
-            width: 100%; max-width: 480px; 
-        }
-        
-        .label { font-weight: 600; font-size: 0.85rem; color: #475569; }
-        .input, .select select { border-radius: 8px; border-color: #e2e8f0; box-shadow: none; }
-        .input:focus, .select select:focus { border-color: #6366f1; ring: 2px solid #6366f1; }
-        
-        .button.is-primary { background-color: #6366f1; border-radius: 8px; font-weight: 600; transition: 0.2s; }
-        .button.is-primary:hover { background-color: #4f46e5; }
-
-        /* Dark Mode */
-        body.dark-mode { background-color: #0f172a; color: #fff; }
-        body.dark-mode .box { background-color: #1e293b; }
-        body.dark-mode .title { color: #fff; }
-        body.dark-mode .label { color: #cbd5e1; }
-        body.dark-mode .input, body.dark-mode .select select { background-color: #334155; border-color: #475569; color: #fff; }
-    </style>
+    <link rel="stylesheet" href="/bulma/bulma.min.css">
 </head>
 <body>
     <section class="section">
-        <div class="container">
+        <div class="container is-fluid">
             <div class="box">
-                <h1 class="title is-4 has-text-centered mb-5" id="form-title">Nova Série</h1>
+                <h1 class="title is-4 mb-5" id="form-title">Nova Série</h1>
                 
                 <input type="hidden" id="serie-id">
 
@@ -59,7 +30,7 @@
                 <div class="field">
                     <label class="label">Nota</label>
                     <div class="control">
-                        <div class="select is-fullwidth">
+                        <div class="select">
                             <select id="nota">
                                 <option value="5">5 - Excelente</option>
                                 <option value="4">4 - Muito Bom</option>
@@ -71,12 +42,12 @@
                     </div>
                 </div>
 
-                <div class="field is-grouped is-fullwidth mt-6">
-                    <div class="control is-expanded">
-                        <a href="/" class="button is-light is-fullwidth" style="border-radius: 8px;">Cancelar</a>
+                <div class="field is-grouped mt-6">
+                    <div class="control">
+                        <a href="/" class="button">Cancelar</a>
                     </div>
-                    <div class="control is-expanded">
-                        <button class="button is-primary is-fullwidth" id="btn-salvar">Salvar</button>
+                    <div class="control">
+                        <button class="button is-link" id="btn-salvar">Salvar</button>
                     </div>
                 </div>
             </div>

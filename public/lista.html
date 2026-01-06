@@ -1,69 +1,29 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html data-theme="dark" lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catálogo</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="/bulma/bulma.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     
-    <style>
-        
-        :root { --primary-color: #6366f1; /* Um roxo índigo moderno */ }
-        
-        body { 
-            font-family: 'Inter', sans-serif; 
-            background-color: #f8fafc; 
-            min-height: 100vh; 
-            display: flex; flex-direction: column; 
-        }
-        section.section { flex: 1; }
-
-        
-        .gradient-text {
-            background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 800;
-            letter-spacing: -1px;
-        }
-
-        
+    <style>    
         .card {
-            border-radius: 12px;
-            border: none;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
             transition: all 0.3s ease;
             height: 100%;
             display: flex; flex-direction: column;
-            overflow: hidden;
-            background: #fff;
         }
         .card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
         
         .card-image figure.image { padding-top: 150%; } 
         .card-image img { object-fit: cover; height: 100%; width: 100%; position: absolute; top:0; left:0; }
 
-        .card-content { padding: 1.2rem; flex: 1; }
-        .title.is-5 { font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; color: #1e293b; }
-        .subtitle.is-6 { font-size: 0.8rem; color: #64748b; }
+        /* .card-content { padding: 1.2rem; flex: 1; } */
 
-        .card-footer { border-top: 1px solid #f1f5f9; padding: 0.5rem; }
-        .card-footer-item { border: none; color: #94a3b8; transition: color 0.2s; font-size: 0.9rem; }
-        .card-footer-item:hover { color: var(--primary-color); background: transparent; }
+        .card-footer-item { transition: color 0.2s;}
+        
         .card-footer-item.delete-btn:hover { color: #ef4444; }
-
-        .button.is-rounded { border-radius: 50px; font-weight: 600; }
-        .button.is-primary { background-color: var(--primary-color); border: none; }
-        .button.is-primary:hover { background-color: #4f46e5; }
-
-        body.dark-mode { background-color: #0f172a; color: #e2e8f0; }
-        body.dark-mode .card { background-color: #1e293b; box-shadow: none; border: 1px solid #334155; }
-        body.dark-mode .title.is-5 { color: #f8fafc; }
-        body.dark-mode .subtitle.is-6 { color: #94a3b8; }
-        body.dark-mode .card-footer { border-color: #334155; }
-        body.dark-mode .button.is-light { background-color: #334155; color: #fff; border: none; }
+        .card-footer-item.edit-btn:hover { color: #f59e0b; }
     </style>
 </head>
 <body>
@@ -72,25 +32,29 @@
             <div class="level mb-6 is-mobile">
                 <div class="level-left">
                     <div>
-                        <h1 class="title is-3 gradient-text">Catálogo de Séries</h1>
-                        <p class="subtitle is-6 has-text-grey" style="margin-top: -5px;">Gerencie sua biblioteca pessoal</p>
+                        <h1 class="title is-3">Catálogo de Séries</h1>
+                        <p class="subtitle is-6">Gerencie sua biblioteca pessoal</p>
                     </div>
                 </div>
+
                 <div class="level-right">
-                    <button class="button is-light is-rounded mr-2" id="theme-toggle">
-                        <i class="fas fa-moon"></i>
-                    </button>
-                    <a href="/form" class="button is-primary is-rounded shadow-md">
-                        <span class="icon is-small mr-1"><i class="fas fa-plus"></i></span>
-                        <span>Novo</span>
-                    </a>
+                    <div class="field is-grouped">
+                        <div class="control">
+                            <button class="button" id="theme-toggle">
+                                <span class="icon"><i class="fas fa-moon"></i></span>
+                            </button>
+                        </div>
+                        <div class="control">
+                            <a href="/form" class="button is-link">
+                                <span class="icon"><i class="fas fa-plus"></i></span>
+                                <span>Novo</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <div class="columns is-multiline is-mobile" id="serie-list">
-                <div class="column is-full has-text-centered py-6">
-                    <i class="fas fa-spinner fa-pulse fa-2x has-text-grey-light"></i>
-                </div>
             </div>
         </div>
     </section>
